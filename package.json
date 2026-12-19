@@ -1,6 +1,6 @@
 {
   "name": "sowel-plugin-supla-mqtt",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Sowel plugin: SUPLA channels over MQTT (read-only)",
   "type": "module",
   "main": "dist/index.js",

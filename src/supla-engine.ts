@@ -198,7 +198,7 @@ export class SuplaEngine {
   private ordersFor(ch: Channel): unknown[] {
     if (!this.writableChannels.has(ch.channelId) || !ch.defs.has("temperature_setpoint")) return [];
     return [
-      { key: "temperature_setpoint", type: "number", category: "set_setpoint", unit: "°C", ...this.bounds },
+      { key: "temperature_setpoint", type: "number", category: "set_setpoint", unit: "°C", step: 0.1, ...this.bounds },
       { key: "mode", type: "enum", enumValues: [...MODE_COMMANDS] },
     ];
   }

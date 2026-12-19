@@ -21,7 +21,8 @@ device. Read-only unless `writable_channels` lists a thermostat channel.
   `temperature_setpoint`), on the topics the SUPLA server subscribes to (supla-core
   `mqtt_abstract_value_setter.cpp`), never retained:
   - order `temperature_setpoint` (category `set_setpoint`, bounded by `setpoint_min`/`setpoint_max`,
-    default 5–30 °C, safety bounds, not the device's) publishes `set/temperature_setpoint` = `19.00`;
+    default 5–30 °C, safety bounds, not the device's; declared with `step: 0.1`, so Sowel ≥ 1.99 steps
+    it by 0.1 °C, older versions by 0.5) publishes `set/temperature_setpoint` = `19.00`;
   - order `mode` (`auto` = weekly schedule, `heat` = manual, `off`) publishes `execute_action` = the value.
   An order is refused (error back to Sowel, nothing published) when the channel is not writable, the
   value is out of bounds, the broker is down or no state has been received yet from the device.

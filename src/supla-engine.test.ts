@@ -297,7 +297,7 @@ describe("SuplaEngine orders", () => {
   it("declares setpoint and mode orders on a writable thermostat only", () => {
     run(["3081", "3082"]);
     expect(dm.devices().get("supla-426-3081")!.orders).toEqual([
-      { key: "temperature_setpoint", type: "number", category: "set_setpoint", unit: "°C", min: 5, max: 30 },
+      { key: "temperature_setpoint", type: "number", category: "set_setpoint", unit: "°C", step: 0.1, min: 5, max: 30 },
       { key: "mode", type: "enum", enumValues: ["auto", "heat", "off"] },
     ]);
     // 3082 is writable but has no setpoint: not a thermostat.
