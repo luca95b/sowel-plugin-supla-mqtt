@@ -1,0 +1,55 @@
+{
+  "id": "supla_mqtt",
+  "type": "integration",
+  "name": "SUPLA MQTT",
+  "version": "0.1.0",
+  "description": "SUPLA channels over MQTT: one device per channel, one data point per state property, optional thermostat commands",
+  "icon": "Radio",
+  "repo": "",
+  "author": "",
+  "sowelVersion": ">=1.5.1",
+  "settings": [
+    {
+      "key": "mqtt_url",
+      "label": "MQTT Broker URL",
+      "type": "text",
+      "required": true,
+      "placeholder": "mqtt://host.docker.internal:1883",
+      "defaultValue": "mqtt://host.docker.internal:1883"
+    },
+    { "key": "mqtt_username", "label": "MQTT Username", "type": "text", "required": false },
+    { "key": "mqtt_password", "label": "MQTT Password", "type": "password", "required": false },
+    {
+      "key": "mqtt_client_id",
+      "label": "MQTT Client ID",
+      "type": "text",
+      "required": false,
+      "defaultValue": "sowel-supla",
+      "placeholder": "A random suffix is added at each start"
+    },
+    {
+      "key": "topic_filter",
+      "label": "Topic filter",
+      "type": "text",
+      "required": false,
+      "defaultValue": "supla/#",
+      "placeholder": "Wildcard the plugin subscribes to"
+    },
+    {
+      "key": "ignored_channels",
+      "label": "Ignored channel ids",
+      "type": "text",
+      "required": false,
+      "placeholder": "Comma-separated SUPLA channel ids, e.g. 3083"
+    },
+    {
+      "key": "writable_channels",
+      "label": "Writable thermostat channel ids",
+      "type": "text",
+      "required": false,
+      "placeholder": "Empty = read-only. Comma-separated, e.g. 3081"
+    },
+    { "key": "setpoint_min", "label": "Setpoint min (°C)", "type": "number", "required": false, "defaultValue": "5" },
+    { "key": "setpoint_max", "label": "Setpoint max (°C)", "type": "number", "required": false, "defaultValue": "30" }
+  ]
+}

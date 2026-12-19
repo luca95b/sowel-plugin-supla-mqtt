@@ -1,0 +1,23 @@
+{
+  "name": "sowel-plugin-supla-mqtt",
+  "version": "0.1.0",
+  "description": "Sowel plugin: SUPLA channels over MQTT (read-only)",
+  "type": "module",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "package": "rm -rf node_modules dist && npm ci && npm test && npm run build && npm prune --omit=dev && tar czf sowel-plugin-supla_mqtt-$npm_package_version.tar.gz manifest.json package.json dist/ node_modules/ && shasum -a 256 sowel-plugin-supla_mqtt-$npm_package_version.tar.gz"
+  },
+  "dependencies": {
+    "mqtt": "^5.10.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.1.9"
+  },
+  "license": "AGPL-3.0"
+}
